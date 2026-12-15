@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7000c8">
+<title>Nux Bank — Simulador</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">N</span><span>nux<span class="light">bank</span></span></div>
+    <button class="icon-btn" id="toggleBalance" aria-label="Mostrar ou ocultar saldo">◉</button>
+  </header>
+
+  <main>
+    <section id="loginScreen" class="login-screen">
+      <div class="login-card">
+        <div class="brand large"><span class="brand-mark">N</span><span>nux<span class="light">bank</span></span></div>
+        <p class="muted">Bem-vindo ao seu banco de demonstração.</p>
+        <label for="pin">Digite o PIN de demonstração</label>
+        <input id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off">
+        <button class="primary full" id="loginBtn">Entrar</button>
+        <p class="hint">PIN de teste: <b>1234</b></p>
+        <p class="demo-note">SIMULADOR — não é um banco real. Não use senhas bancárias.</p>
+        <p id="loginError" class="error" role="status"></p>
+      </div>
+    </section>
+
+    <section id="bankScreen" hidden>
+      <div class="welcome"><div><span class="muted">Olá,</span><h1>Cliente Demo 👋</h1></div><span class="demo-pill">CONTA DEMO</span></div>
+      <section class="balance-card">
+        <span class="balance-label">Saldo disponível</span>
+        <strong id="balance">R$ 5.250,00</strong>
+        <span class="balance-caption">Saldo fictício para testes</span>
+      </section>
+
+      <section class="quick-actions">
+        <button class="action" data-view="pix"><span class="action-icon">⇄</span><span>Área Pix</span></button>
+        <button class="action" data-view="cards"><span class="action-icon">▭</span><span>Cartões</span></button>
+        <button class="action" data-view="statement"><span class="action-icon">≡</span><span>Extrato</span></button>
+        <button class="action" data-view="deposit"><span class="action-icon">＋</span><span>Adicionar saldo</span></button>
+      </section>
+
+      <section id="homeView" class="panel">
+        <div class="section-heading"><h2>Últimas movimentações</h2><button class="text-btn" data-view="statement">Ver todas</button></div>
+        <div id="homeTransactions" class="transactions"></div>
+      </section>
+
+      <section id="pixView" class="panel view" hidden>
+        <div class="section-heading"><button class="back" data-view="home">←</button><h2>Área Pix</h2></div>
+        <p class="muted">Faça uma transferência fictícia dentro desta demonstração.</p>
+        <label for="pixName">Nome de quem recebe</label><input id="pixName" placeholder="Ex.: Maria Demo">
+        <label for="pixKey">Chave Pix fictícia</label><input id="pixKey" placeholder="exemplo@demo.com">
+        <label for="pixAmount">Valor (R$)</label><input id="pixAmount" type="number" min="0.01" step="0.01" placeholder="0,00">
+        <button class="primary full" id="continuePix">Continuar</button>
+        <p class="hint">Nenhuma chave é consultada e nenhum dinheiro é enviado.</p>
+      </section>
+
+      <section id="confirmView" class="panel view" hidden>
+        <div class="section-heading"><button class="back" data-view="pix">←</button><h2>Confirmar Pix</h2></div>
+        <div class="confirm-box" id="pixSummary"></div>
+        <label for="confirmPin">PIN de demonstração</label><input id="confirmPin" type="password" inputmode="numeric" maxlength="4" placeholder="1234">
+        <button class="primary full" id="confirmPix">Confirmar transferência simulada</button>
+        <p id="pixError" class="error" role="status"></p>
+      </section>
+
+      <section id="cardsView" class="panel view" hidden>
+        <div class="section-heading"><button class="back" data-view="home">←</button><h2>Meus cartões</h2></div>
+        <div class="fake-card"><div class="card-top"><b>nux bank</b><span>DEMO</span></div><div class="chip"></div><div class="card-number">•••• &nbsp; •••• &nbsp; •••• &nbsp; 2048</div><div class="card-bottom"><span>CLIENTE DEMO</span><span>VIRTUAL</span></div></div>
+        <p class="muted">Cartão ilustrativo. Não possui validade para compras.</p>
+        <button class="secondary full" id="freezeCard">Bloquear cartão demonstrativo</button>
+        <p id="cardStatus" class="hint">Status: desbloqueado (simulação)</p>
+      </section>
+
+      <section id="statementView" class="panel view" hidden>
+        <div class="section-heading"><button class="back" data-view="home">←</button><h2>Extrato</h2></div>
+        <div id="allTransactions" class="transactions"></div>
+      </section>
+
+      <section id="depositView" class="panel view" hidden>
+        <div class="section-heading"><button class="back" data-view="home">←</button><h2>Adicionar saldo</h2></div>
+        <p class="muted">Adicione saldo fictício para testar a interface.</p>
+        <label for="depositAmount">Valor (R$)</label><input id="depositAmount" type="number" min="0.01" step="0.01" placeholder="0,00">
+        <button class="primary full" id="addDeposit">Adicionar saldo simulado</button>
+      </section>
+
+      <section id="settingsView" class="panel view" hidden>
+        <div class="section-heading"><button class="back" data-view="home">←</button><h2>Configurações</h2></div>
+        <p><b>Perfil:</b> Cliente Demo</p><p><b>Tipo:</b> Conta de demonstração</p>
+        <button class="secondary full" id="logoutBtn">Sair da conta demo</button>
+      </section>
+    </section>
+  </main>
+
+  <nav id="bottomNav" class="bottom-nav" hidden>
+    <button class="nav-item active" data-view="home"><span>⌂</span>Início</button>
+    <button class="nav-item" data-view="pix"><span>⇄</span>Pix</button>
+    <button class="nav-item" data-view="cards"><span>▭</span>Cartões</button>
+    <button class="nav-item" data-view="settings"><span>⚙</span>Ajustes</button>
+  </nav>
+  <footer class="footer-note">Nux Bank é um projeto fictício para demonstração. Não é afiliado ao Nubank.</footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
